@@ -1,0 +1,7 @@
+check,source,aggregated,match
+transactions rows,75000.0,75000.0,True
+revenue,869948134.0,869948134.0,True
+contribution,325972115.0,325972115.0,True
+complaints rows,8000.0,8000.0,True
+interventions rows,40000.0,40000.0,True
+transactions with missing product,0.0,0.0,True

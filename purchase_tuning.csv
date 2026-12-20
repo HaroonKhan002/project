@@ -1,0 +1,3 @@
+family,params,mean_ap
+logistic,"{""C"": 0.1}",0.5635127703538041
+logistic,"{""C"": 1.0}",0.5632703033405471

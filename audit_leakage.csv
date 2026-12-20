@@ -1,0 +1,4 @@
+check,result
+features at month 12 unchanged when later events are deleted,True
+AUC of a deliberately leaky feature (purchases in t+1),1.0
+AUC of a legitimate feature (purchases in last 6 months),0.667

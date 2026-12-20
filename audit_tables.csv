@@ -1,0 +1,7 @@
+table,rows,columns,missing_cells,duplicate_keys,full_row_duplicates
+customers,5000,4,0,0,0
+behavior,120000,5,4772,0,0
+transactions,75000,5,0,0,18
+products,500,4,0,0,0
+interventions,40000,4,0,0,1489
+complaints,8000,4,0,0,115

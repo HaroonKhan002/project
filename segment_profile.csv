@@ -1,0 +1,3 @@
+segment,segment_name,customers,recency,freq_last6,revenue_last6,contribution_last6,visits_last3,complaints_total,contacts_total,tenure_months,hmm_at_risk,churn_prob,buy_prob
+0,Lapsing / dormant,2581,5.33,1.3,13613.58,4958.51,2.63,1.71,8.4,52.17,0.57,0.62,0.22
+1,Loyal high-value,2419,0.53,6.14,73062.38,27606.67,8.34,1.21,6.22,52.43,0.07,0.27,0.52

@@ -1,0 +1,13 @@
+month,signal,greedy,viterbi,paths_agree
+1,H,engaged,engaged,True
+2,H,engaged,engaged,True
+3,H,engaged,engaged,True
+4,M,engaged,neutral,False
+5,M,neutral,neutral,True
+6,L,at_risk,neutral,False
+7,M,neutral,neutral,True
+8,M,neutral,neutral,True
+9,H,engaged,engaged,True
+10,M,neutral,engaged,False
+11,M,neutral,engaged,False
+12,H,engaged,engaged,True

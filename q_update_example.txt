@@ -1,0 +1,4 @@
+State: risk=high(2), remaining=6; action=sms
+Old Q = 765.30; reward = 4475.00; next risk = 1; max Q(next) = 382.59
+Target = reward + gamma*max Q(next) = 4475.00 + 0.95*382.59 = 4838.46
+New Q = old + alpha*(target - old) = 765.30 + 0.002*(4838.46 - 765.30) = 773.44
