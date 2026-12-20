@@ -32,7 +32,23 @@ html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
 [data-testid="stHeader"] { background:rgba(255,255,255,.78); }
 .block-container { padding-top:2rem; padding-bottom:3rem; max-width:1450px; }
 [data-testid="stSidebar"] { background:linear-gradient(180deg,#10243b 0%,#173b50 100%); }
+[data-testid="stSidebar"] > div:first-child { padding:1.1rem .85rem 1.5rem; }
 [data-testid="stSidebar"] * { color:#edf6fb !important; }
+.sidebar-brand { display:flex; align-items:center; gap:.75rem; padding:.45rem .25rem 1.35rem; }
+.sidebar-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; background:linear-gradient(135deg,#14b8a6,#087f8c); color:white; font-weight:800; font-size:1rem; box-shadow:0 5px 15px #061b2c66; }
+.sidebar-name { color:#fff; font-size:1.08rem; font-weight:800; letter-spacing:-.3px; }
+.sidebar-subtitle { color:#9fc4d1; font-size:.65rem; font-weight:800; letter-spacing:1.5px; margin-top:2px; }
+.sidebar-section-label { color:#8eafbf; font-size:.66rem; font-weight:800; letter-spacing:1.5px; margin:.35rem .25rem .65rem; }
+.sidebar-settings-label { margin-top:1.5rem; }
+[data-testid="stSidebar"] [data-testid="stRadio"] > label { display:none; }
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] { gap:.28rem; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label { border-radius:10px; padding:.48rem .62rem; margin:0; transition:background .15s ease; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background:#ffffff16; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) { background:linear-gradient(90deg,#087f8c,#0b667b); box-shadow:0 4px 12px #061b2c44; }
+[data-testid="stSidebar"] [data-testid="stExpander"] { border:1px solid #42677b; border-radius:11px; background:#ffffff09; margin:.45rem 0; }
+[data-testid="stSidebar"] [data-testid="stExpander"] summary { padding:.65rem .75rem; font-weight:700; }
+[data-testid="stSidebar"] [data-testid="stExpander"] [data-testid="stVerticalBlock"] { gap:.55rem; padding:.15rem .2rem .45rem; }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color:#a9c5d1 !important; }
 [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p { color:#b9d2df !important; font-weight:600; }
 [data-testid="stSidebar"] [data-baseweb="select"] > div,
 [data-testid="stSidebar"] [data-baseweb="input"] > div { background:#23465b; border:1px solid #42677b; }
@@ -96,16 +112,34 @@ threshold = churn_model()["threshold"]
 
 # ---------------- sidebar ----------------
 st.markdown("""<div class="hero"><h1>🎯 IntelliRetain AI</h1><p>Customer intelligence · Churn prediction · Smarter retention decisions</p><span class="hero-tag">AI-POWERED CUSTOMER RETENTION WORKSPACE</span></div>""", unsafe_allow_html=True)
-page = st.sidebar.radio("Workspace", ["Executive overview", "Segments", "Predictions", "Model comparison",
-                                      "Explanations", "Decision agent", "Budget", "Profit and ROI"])
-customer = st.sidebar.selectbox("Customer ID", scores["customer_id"])
-budget = st.sidebar.number_input("Monthly budget (PKR)", 0, 10000000, 500000, step=10000)
-st.sidebar.write("Action costs (PKR)")
-costs = [0.0]
-for i in range(1, 6):
-    costs.append(float(st.sidebar.number_input(ACTIONS[i].capitalize(), 0, 100000, int(COST[i]))))
+
+with st.sidebar:
+    st.markdown("""
+    <div class="sidebar-brand">
+      <div class="sidebar-mark">IR</div>
+      <div><div class="sidebar-name">IntelliRetain</div>
+      <div class="sidebar-subtitle">AI WORKSPACE</div></div>
+    </div>
+    <div class="sidebar-section-label">MAIN MENU</div>
+    """, unsafe_allow_html=True)
+    page = st.radio(
+        "Navigate",
+        ["Executive overview", "Segments", "Predictions", "Model comparison",
+         "Explanations", "Decision agent", "Budget", "Profit and ROI"],
+        label_visibility="collapsed"
+    )
+    st.markdown('<div class="sidebar-section-label sidebar-settings-label">CONFIGURATION</div>', unsafe_allow_html=True)
+    with st.expander("Customer selection", expanded=False):
+        customer = st.selectbox("Customer ID", scores["customer_id"])
+    with st.expander("Budget and actions", expanded=False):
+        budget = st.number_input("Monthly budget (PKR)", 0, 10000000, 500000, step=10000)
+        st.caption("Set the cost of each retention action.")
+        costs = [0.0]
+        for i in range(1, 6):
+            costs.append(float(st.number_input(ACTIONS[i].capitalize(), 0, 100000, int(COST[i]))))
+        rank_label = st.selectbox("Ranking rule", ["Advantage per rupee (project brief)", "Raw advantage"])
+
 costs = tuple(costs)
-rank_label = st.sidebar.selectbox("Ranking rule", ["Advantage per rupee (project brief)", "Raw advantage"])
 rank_by = "ratio" if rank_label.startswith("Advantage per") else "advantage"
 
 actions, spent = allocation(float(budget), costs, rank_by)
