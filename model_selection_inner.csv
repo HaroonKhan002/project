@@ -1,0 +1,17 @@
+family,outer_fold,params,mean_inner_ap
+logistic,"train<= 12, val 15","{""C"": 0.1}",0.6907005755136705
+logistic,"train<= 12, val 15","{""C"": 1.0}",0.6908499608443213
+logistic,"train<= 15, val 18","{""C"": 0.1}",0.6931716335104601
+logistic,"train<= 15, val 18","{""C"": 1.0}",0.6932819808703746
+tree,"train<= 12, val 15","{""max_depth"": 3}",0.6767884566373801
+tree,"train<= 12, val 15","{""max_depth"": 6}",0.6708535149535839
+tree,"train<= 15, val 18","{""max_depth"": 3}",0.6798572594964026
+tree,"train<= 15, val 18","{""max_depth"": 6}",0.6777986627882241
+forest,"train<= 12, val 15","{""max_depth"": 6}",0.698287468884728
+forest,"train<= 12, val 15","{""max_depth"": 12}",0.6931769462502997
+forest,"train<= 15, val 18","{""max_depth"": 6}",0.6994826642511311
+forest,"train<= 15, val 18","{""max_depth"": 12}",0.6953348070486713
+svm,"train<= 12, val 15","{""C"": 0.5}",0.6730900697799547
+svm,"train<= 12, val 15","{""C"": 2.0}",0.6608308744610023
+svm,"train<= 15, val 18","{""C"": 0.5}",0.6753041079789371
+svm,"train<= 15, val 18","{""C"": 2.0}",0.6640269781182361

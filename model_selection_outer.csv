@@ -1,0 +1,9 @@
+family,outer_fold,chosen_params,outer_ap
+logistic,"train<= 12, val 15","{""C"": 1.0}",0.6981460209224816
+logistic,"train<= 15, val 18","{""C"": 1.0}",0.6959565219090443
+tree,"train<= 12, val 15","{""max_depth"": 3}",0.6859948652144479
+tree,"train<= 15, val 18","{""max_depth"": 3}",0.6840556136868444
+forest,"train<= 12, val 15","{""max_depth"": 6}",0.7018730549839375
+forest,"train<= 15, val 18","{""max_depth"": 6}",0.6891001175390792
+svm,"train<= 12, val 15","{""C"": 0.5}",0.6797321843769021
+svm,"train<= 15, val 18","{""C"": 0.5}",0.6902071201800871
