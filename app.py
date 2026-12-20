@@ -20,7 +20,39 @@ from models import get_prob
 import explain
 
 OUT, MODELS = ROOT / "outputs", ROOT / "models"
-st.set_page_config(page_title="IntelliRetain AI", layout="wide")
+st.set_page_config(page_title="IntelliRetain AI", page_icon="🎯", layout="wide", initial_sidebar_state="expanded")
+
+# ---------------- visual theme ----------------
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+:root { --ink:#17243b; --muted:#68778d; --teal:#087f8c; --teal2:#12a6a0; --panel:#ffffff; }
+html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
+.stApp { background:linear-gradient(135deg,#f4f8fc 0%,#eef5f8 55%,#f7f9fc 100%); color:var(--ink); }
+[data-testid="stHeader"] { background:rgba(255,255,255,.78); }
+.block-container { padding-top:2rem; padding-bottom:3rem; max-width:1450px; }
+[data-testid="stSidebar"] { background:linear-gradient(180deg,#10243b 0%,#173b50 100%); }
+[data-testid="stSidebar"] * { color:#edf6fb !important; }
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p { color:#b9d2df !important; font-weight:600; }
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-baseweb="input"] > div { background:#23465b; border:1px solid #42677b; }
+[data-testid="stSidebar"] hr { border-color:#42677b; }
+.hero { padding:1.55rem 1.8rem; border-radius:22px; background:linear-gradient(115deg,#10243b 0%,#14576a 58%,#0b9291 100%); color:white; margin-bottom:1.25rem; box-shadow:0 12px 32px rgba(15,52,75,.14); }
+.hero h1 { color:white; font-family:'Manrope',sans-serif; font-size:2.05rem; margin:0; letter-spacing:-.8px; }
+.hero p { color:#d8edf0; margin:.45rem 0 0; font-size:.98rem; }
+.hero-tag { display:inline-block; margin-top:.9rem; padding:.3rem .7rem; border-radius:999px; background:rgba(255,255,255,.14); color:#eaffff; font-size:.76rem; font-weight:700; letter-spacing:.4px; }
+h2, h3 { color:#172f48; font-family:'Manrope',sans-serif; letter-spacing:-.35px; }
+[data-testid="stMetric"] { background:white; padding:1rem 1.1rem; border:1px solid #e3ebf1; border-radius:16px; box-shadow:0 5px 18px rgba(20,48,72,.045); }
+[data-testid="stMetricLabel"] { color:#62758a; font-weight:600; }
+[data-testid="stMetricValue"] { color:#123c53; font-weight:800; }
+[data-testid="stTabs"] button { font-weight:700; }
+div[data-testid="stDataFrame"], div[data-testid="stTable"] { border:1px solid #e3ebf1; border-radius:13px; overflow:hidden; }
+.stAlert { border-radius:13px; }
+.stButton button, [data-testid="stDownloadButton"] button { border-radius:10px; font-weight:700; }
+[data-testid="stPlotlyChart"], [data-testid="stImage"] { border-radius:14px; }
+footer { visibility:hidden; }
+</style>
+""", unsafe_allow_html=True)
 
 
 # ---------------- cached loaders (they run once, then are reused) ----------------
@@ -63,7 +95,7 @@ scores = read_csv("scores_month22.csv")
 threshold = churn_model()["threshold"]
 
 # ---------------- sidebar ----------------
-st.title("IntelliRetain AI")
+st.markdown("""<div class="hero"><h1>🎯 IntelliRetain AI</h1><p>Customer intelligence · Churn prediction · Smarter retention decisions</p><span class="hero-tag">AI-POWERED CUSTOMER RETENTION WORKSPACE</span></div>""", unsafe_allow_html=True)
 page = st.sidebar.radio("Workspace", ["Executive overview", "Segments", "Predictions", "Model comparison",
                                       "Explanations", "Decision agent", "Budget", "Profit and ROI"])
 customer = st.sidebar.selectbox("Customer ID", scores["customer_id"])
@@ -80,7 +112,7 @@ actions, spent = allocation(float(budget), costs, rank_by)
 scores["action"] = [ACTIONS[a] for a in actions]
 scores["cost"] = [costs[a] for a in actions]
 row = scores[scores["customer_id"] == customer].iloc[0]
-st.header(page)
+st.markdown(f"## {page}")
 
 
 def expected_benefit(risk, action, cost):
