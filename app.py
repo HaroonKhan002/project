@@ -26,46 +26,64 @@ st.set_page_config(page_title="IntelliRetain AI", page_icon="🎯", layout="wide
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
-:root { --ink:#17243b; --muted:#68778d; --teal:#087f8c; --teal2:#12a6a0; --panel:#ffffff; }
+:root { --bg:#070d19; --panel:#0d1b2d; --panel2:#10243a; --line:#29445e; --ink:#e7f1fc; --muted:#9aadc2; --blue:#76baff; --teal:#55dfc0; }
 html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
-.stApp { background:linear-gradient(135deg,#f4f8fc 0%,#eef5f8 55%,#f7f9fc 100%); color:var(--ink); }
-[data-testid="stHeader"] { background:rgba(255,255,255,.78); }
-.block-container { padding-top:2rem; padding-bottom:3rem; max-width:1450px; }
-[data-testid="stSidebar"] { background:linear-gradient(180deg,#10243b 0%,#173b50 100%); }
-[data-testid="stSidebar"] > div:first-child { padding:1.1rem .85rem 1.5rem; }
-[data-testid="stSidebar"] * { color:#edf6fb !important; }
-.sidebar-brand { display:flex; align-items:center; gap:.75rem; padding:.45rem .25rem 1.35rem; }
-.sidebar-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; background:linear-gradient(135deg,#14b8a6,#087f8c); color:white; font-weight:800; font-size:1rem; box-shadow:0 5px 15px #061b2c66; }
-.sidebar-name { color:#fff; font-size:1.08rem; font-weight:800; letter-spacing:-.3px; }
-.sidebar-subtitle { color:#9fc4d1; font-size:.65rem; font-weight:800; letter-spacing:1.5px; margin-top:2px; }
-.sidebar-section-label { color:#8eafbf; font-size:.66rem; font-weight:800; letter-spacing:1.5px; margin:.35rem .25rem .65rem; }
+.stApp { background:
+radial-gradient(circle at 18% 24%, rgba(37,116,160,.22) 0, transparent 22%),
+radial-gradient(circle at 72% 78%, rgba(0,151,146,.15) 0, transparent 27%),
+radial-gradient(circle at 82% 18%, rgba(93,76,170,.14) 0, transparent 24%),
+radial-gradient(circle at 15% 80%, rgba(32,110,135,.12) 0, transparent 20%),
+linear-gradient(135deg,#070d19 0%,#0a1020 55%,#080e1a 100%);
+color:var(--ink); }
+.stApp:before { content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+background-image:radial-gradient(circle,rgba(98,205,218,.55) 1px,transparent 2px),radial-gradient(circle,rgba(133,160,255,.5) 1px,transparent 2px);
+background-size:173px 151px,239px 211px; background-position:23px 17px,91px 73px; }
+[data-testid="stHeader"] { background:rgba(7,13,25,.88); }
+.block-container { padding-top:3.0rem; padding-bottom:3rem; max-width:1500px; position:relative; z-index:1; }
+[data-testid="stSidebar"] { background:linear-gradient(180deg,#09182b 0%,#081322 100%); border-right:1px solid #29445e; }
+[data-testid="stSidebar"] > div:first-child { padding:1.15rem .85rem 1.5rem; }
+[data-testid="stSidebar"] * { color:#dce9f7 !important; }
+.sidebar-brand { display:flex; align-items:center; gap:.75rem; padding:.45rem .25rem 1.35rem; border-bottom:1px solid #29445e; margin-bottom:1rem; }
+.sidebar-mark { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg,#416b91,#263e68); border:1px solid #5e91b4; color:white; font-weight:800; font-size:1rem; }
+.sidebar-name { color:#f0f6ff; font-size:1.08rem; font-weight:800; letter-spacing:-.3px; }
+.sidebar-subtitle { color:#9aadc2; font-size:.68rem; margin-top:3px; }
+.sidebar-section-label { color:#9aadc2; font-size:.72rem; font-weight:700; margin:.9rem .25rem .55rem; }
 .sidebar-settings-label { margin-top:1.5rem; }
 [data-testid="stSidebar"] [data-testid="stRadio"] > label { display:none; }
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] { gap:.28rem; }
-[data-testid="stSidebar"] [data-testid="stRadio"] label { border-radius:10px; padding:.48rem .62rem; margin:0; transition:background .15s ease; }
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background:#ffffff16; }
-[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) { background:linear-gradient(90deg,#087f8c,#0b667b); box-shadow:0 4px 12px #061b2c44; }
-[data-testid="stSidebar"] [data-testid="stExpander"] { border:1px solid #42677b; border-radius:11px; background:#ffffff09; margin:.45rem 0; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label { border:1px solid transparent; border-radius:11px; padding:.5rem .62rem; margin:0; transition:background .15s ease; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background:#ffffff0c; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) { background:linear-gradient(90deg,#173b59,#1a344d); border-color:#477a9d; box-shadow:inset 3px 0 #79bdff; }
+[data-testid="stSidebar"] [data-testid="stExpander"] { border:1px solid #29445e; border-radius:11px; background:#ffffff08; margin:.45rem 0; }
 [data-testid="stSidebar"] [data-testid="stExpander"] summary { padding:.65rem .75rem; font-weight:700; }
 [data-testid="stSidebar"] [data-testid="stExpander"] [data-testid="stVerticalBlock"] { gap:.55rem; padding:.15rem .2rem .45rem; }
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color:#a9c5d1 !important; }
-[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p { color:#b9d2df !important; font-weight:600; }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color:#9aadc2 !important; }
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p { color:#b8c9dc !important; font-weight:600; }
 [data-testid="stSidebar"] [data-baseweb="select"] > div,
-[data-testid="stSidebar"] [data-baseweb="input"] > div { background:#23465b; border:1px solid #42677b; }
-[data-testid="stSidebar"] hr { border-color:#42677b; }
-.hero { padding:1.55rem 1.8rem; border-radius:22px; background:linear-gradient(115deg,#10243b 0%,#14576a 58%,#0b9291 100%); color:white; margin-bottom:1.25rem; box-shadow:0 12px 32px rgba(15,52,75,.14); }
-.hero h1 { color:white; font-family:'Manrope',sans-serif; font-size:2.05rem; margin:0; letter-spacing:-.8px; }
-.hero p { color:#d8edf0; margin:.45rem 0 0; font-size:.98rem; }
-.hero-tag { display:inline-block; margin-top:.9rem; padding:.3rem .7rem; border-radius:999px; background:rgba(255,255,255,.14); color:#eaffff; font-size:.76rem; font-weight:700; letter-spacing:.4px; }
-h2, h3 { color:#172f48; font-family:'Manrope',sans-serif; letter-spacing:-.35px; }
-[data-testid="stMetric"] { background:white; padding:1rem 1.1rem; border:1px solid #e3ebf1; border-radius:16px; box-shadow:0 5px 18px rgba(20,48,72,.045); }
-[data-testid="stMetricLabel"] { color:#62758a; font-weight:600; }
-[data-testid="stMetricValue"] { color:#123c53; font-weight:800; }
-[data-testid="stTabs"] button { font-weight:700; }
-div[data-testid="stDataFrame"], div[data-testid="stTable"] { border:1px solid #e3ebf1; border-radius:13px; overflow:hidden; }
-.stAlert { border-radius:13px; }
-.stButton button, [data-testid="stDownloadButton"] button { border-radius:10px; font-weight:700; }
+[data-testid="stSidebar"] [data-baseweb="input"] > div { background:#132b42; border:1px solid #36556f; }
+[data-testid="stSidebar"] hr { border-color:#29445e; }
+.page-heading { padding:.5rem 0 1rem; margin-bottom:1.4rem; border-bottom:1px solid #263b51; }
+.page-heading h1 { color:#edf5ff; font-family:'Manrope',sans-serif; font-size:2rem; margin:0; letter-spacing:-.7px; }
+.page-heading p { color:#a7b8cb; margin:.45rem 0 .75rem; font-size:.98rem; max-width:950px; }
+.meta-pill { display:inline-block; padding:.28rem .72rem; margin:0 .35rem .25rem 0; border-radius:999px; background:#132943; border:1px solid #365a7a; color:#cfe5fa; font-size:.76rem; font-weight:700; }
+.meta-pill.purple { background:#211e3d; border-color:#514a84; color:#d8d0ff; }
+.meta-pill.green { background:#10332f; border-color:#286d60; color:#a8f2df; }
+h1, h2, h3, h4 { color:#e7f1fc; font-family:'Manrope',sans-serif; letter-spacing:-.35px; }
+h2, h3 { color:#e1edf9; }
+p, li, [data-testid="stMarkdownContainer"] { color:#c5d3e2; }
+[data-testid="stMetric"] { background:linear-gradient(145deg,#12263c,#0c1a2d); padding:1.05rem 1.1rem; border:1px solid #36536e; border-radius:19px; box-shadow:0 8px 24px rgba(0,0,0,.18); min-height:122px; }
+[data-testid="stMetricLabel"] { color:#a9bdd2 !important; font-weight:500; }
+[data-testid="stMetricValue"] { color:#e8f4ff !important; font-weight:800; }
+[data-testid="stMetricDelta"] { color:#73e2c5 !important; }
+[data-testid="stTabs"] button { color:#b9cce0; font-weight:700; }
+[data-testid="stTabs"] button[aria-selected="true"] { color:#8bc9ff; }
+div[data-testid="stDataFrame"], div[data-testid="stTable"] { border:1px solid #29445e; border-radius:13px; overflow:hidden; }
+[data-testid="stDataFrame"] * { color:#dce9f7; }
+.stAlert { border-radius:13px; background:#14263a; color:#e5effa; }
+.stButton button, [data-testid="stDownloadButton"] button { border-radius:10px; font-weight:700; background:#173d5b; border:1px solid #4c83a7; color:#eff8ff; }
+.stButton button:hover, [data-testid="stDownloadButton"] button:hover { border-color:#83c8ff; color:white; }
 [data-testid="stPlotlyChart"], [data-testid="stImage"] { border-radius:14px; }
+[data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] { }
 footer { visibility:hidden; }
 </style>
 """, unsafe_allow_html=True)
@@ -111,16 +129,16 @@ scores = read_csv("scores_month22.csv")
 threshold = churn_model()["threshold"]
 
 # ---------------- sidebar ----------------
-st.markdown("""<div class="hero"><h1>🎯 IntelliRetain AI</h1><p>Customer intelligence · Churn prediction · Smarter retention decisions</p><span class="hero-tag">AI-POWERED CUSTOMER RETENTION WORKSPACE</span></div>""", unsafe_allow_html=True)
+# Main content header is shown with the selected workspace below.
 
 with st.sidebar:
     st.markdown("""
     <div class="sidebar-brand">
       <div class="sidebar-mark">IR</div>
-      <div><div class="sidebar-name">IntelliRetain</div>
-      <div class="sidebar-subtitle">AI WORKSPACE</div></div>
+      <div><div class="sidebar-name">IntelliRetain AI</div>
+      <div class="sidebar-subtitle">Retention Intelligence · COMSATS</div></div>
     </div>
-    <div class="sidebar-section-label">MAIN MENU</div>
+    <div class="sidebar-section-label">DECISION INTELLIGENCE</div>
     """, unsafe_allow_html=True)
     page = st.radio(
         "Navigate",
@@ -128,7 +146,7 @@ with st.sidebar:
          "Explanations", "Decision agent", "Budget", "Profit and ROI"],
         label_visibility="collapsed"
     )
-    st.markdown('<div class="sidebar-section-label sidebar-settings-label">CONFIGURATION</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sidebar-section-label sidebar-settings-label">GLOBAL SCENARIO & ACCESSIBILITY</div>', unsafe_allow_html=True)
     with st.expander("Customer selection", expanded=False):
         customer = st.selectbox("Customer ID", scores["customer_id"])
     with st.expander("Budget and actions", expanded=False):
@@ -146,7 +164,23 @@ actions, spent = allocation(float(budget), costs, rank_by)
 scores["action"] = [ACTIONS[a] for a in actions]
 scores["cost"] = [costs[a] for a in actions]
 row = scores[scores["customer_id"] == customer].iloc[0]
-st.markdown(f"## {page}")
+page_descriptions = {
+    "Executive overview": "Portfolio health, customer risk, and budget-constrained retention decisions.",
+    "Segments": "Explore customer groups and understand their purchasing behaviour.",
+    "Predictions": "Review churn and purchase predictions for an individual customer.",
+    "Model comparison": "Compare model performance and validation results.",
+    "Explanations": "Understand which customer features influence model predictions.",
+    "Decision agent": "Review the Q-learning agent's recommended retention actions.",
+    "Budget": "Inspect how the monthly retention budget is allocated.",
+    "Profit and ROI": "Compare simulated financial outcomes across retention policies."
+}
+st.markdown(
+    f'<div class="page-heading"><h1>{page}</h1><p>{page_descriptions[page]}</p>'
+    f'<span class="meta-pill">Dataset: {len(behavior_table()["customer_id"].unique()):,} customers</span>'
+    f'<span class="meta-pill purple">Evaluated snapshot: {len(scores):,}</span>'
+    f'<span class="meta-pill green">Monthly cap: PKR {budget:,.0f}</span></div>',
+    unsafe_allow_html=True
+)
 
 
 def expected_benefit(risk, action, cost):
