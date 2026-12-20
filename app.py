@@ -331,9 +331,7 @@ elif page == "Decision agent":
     st.write(f"**Why:** for a {row['risk_level'].lower()}-risk customer with six months left, '{ACTIONS[best]}' has the highest "
              f"long-run value (Q = {q_row[best]:.0f}) compared with waiting (Q = {q_row[0]:.0f}).")
     st.write(f"With the monthly budget limit, the final decision is: **{row['action']}** (cost PKR {row['cost']:,.0f}).")
-    c1, c2 = st.columns(2)
-    c1.image(str(OUT / "fig_learning_curves.png"))
-    c2.code((OUT / "q_update_example.txt").read_text())
+    st.image(str(OUT / "fig_learning_curves.png"), use_container_width=True)
     st.write("Learned policy table (best action for every state):")
     st.dataframe(read_csv("q_policy_table.csv"))
     st.write("Unconstrained comparison (20 paired runs):")
